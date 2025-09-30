@@ -24,18 +24,20 @@ public class RideSharingApp {
                 return;
             }
             
+            System.out.println("Processing your ride request...");
+            
             RideManager.RideInfo rideInfo = RideManager.processRide(rideType, city, distance, inputTime);
             
-            System.out.println();
+            System.out.println("\n--- RIDE SUMMARY ---");
+            System.out.println("City: " + city.toUpperCase());
             System.out.println("Ride Type: " + rideInfo.getRideType().toUpperCase());
             System.out.println("Driver: " + rideInfo.getDriverName());
             System.out.println("Vehicle: " + rideInfo.getVehicleNumber());
             System.out.println("Distance: " + distance + " km");
-            
-            System.out.println("Fare: ₹" + (int)rideInfo.getFinalFare());
+            System.out.println("Fare: Rs." + (int)rideInfo.getFinalFare());
             
             if (!rideType.equals(rideInfo.getRideType())) {
-                System.out.println("Note: Recommended " + rideInfo.getRideType() + " based on conditions");
+                System.out.println("\nNote: Switched to " + rideInfo.getRideType().toUpperCase() + " due to weather conditions");
             }
             
         } catch (Exception e) {

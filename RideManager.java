@@ -32,10 +32,12 @@ public class RideManager {
     public static RideInfo processRide(String requestedType, String city, double distance, long inputTimeMs) {
         boolean isUrgent = inputTimeMs < 10000;
         
+        String normalizedType = normalizeRideType(requestedType);
+        
         String weatherCondition = WeatherService.getWeatherCondition(city);
         String recommendedType = WeatherService.getRecommendedRideType(weatherCondition);
         
-        String finalType = requestedType;
+        String finalType = normalizedType;
         if (WeatherService.isBadWeather(weatherCondition)) {
             finalType = recommendedType;
         }
@@ -72,6 +74,17 @@ public class RideManager {
         } catch (Exception e) {
             return new CarRide(driverName, vehicleNumber, distance);
         }
+    }
+    
+    private static String normalizeRideType(String input) {
+        String normalized = input.toLowerCase().trim();
+        
+        if (normalized.contains("bik") || normalized.equals("bike")) return "bike";
+        if (normalized.contains("car") || normalized.contains("cab")) return "car";
+        if (normalized.contains("auto") || normalized.contains("rick")) return "auto";
+        if (normalized.contains("lux") || normalized.contains("premium")) return "luxury";
+        
+        return "bike";
     }
     
     private static String getDriverName(String rideType) {
