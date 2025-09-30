@@ -1,6 +1,3 @@
-/**
- * Professional ride management system with automatic detection
- */
 public class RideManager {
     
     public static class RideInfo {
@@ -33,24 +30,19 @@ public class RideManager {
     }
     
     public static RideInfo processRide(String requestedType, String city, double distance, long inputTimeMs) {
-        // Detect urgency based on input timing (fast input = urgent)
-        boolean isUrgent = inputTimeMs < 10000; // Less than 10 seconds = urgent
+        boolean isUrgent = inputTimeMs < 10000;
         
-        // Get weather condition
         String weatherCondition = WeatherService.getWeatherCondition(city);
         String recommendedType = WeatherService.getRecommendedRideType(weatherCondition);
         
-        // Determine final ride type (weather overrides user preference if bad weather)
         String finalType = requestedType;
         if (WeatherService.isBadWeather(weatherCondition)) {
             finalType = recommendedType;
         }
         
-        // Create ride object and calculate fare
         Ride ride = createRide(finalType, distance);
         double baseFare = ride.calculateFare();
         
-        // Apply multipliers
         double weatherMultiplier = WeatherService.getWeatherMultiplier(weatherCondition);
         double urgencyMultiplier = isUrgent ? 1.2 : 1.0;
         double finalFare = baseFare * weatherMultiplier * urgencyMultiplier;

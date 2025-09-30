@@ -111,7 +111,6 @@ public class WeatherService {
     private static String getConditionForCity(String city) {
         String cityLower = city.toLowerCase();
         
-        // Mumbai - monsoon city, often rainy
         if (cityLower.contains("mumbai")) {
             int rand = Math.abs(city.hashCode()) % 10;
             if (rand < 4) return "rain";
@@ -120,7 +119,6 @@ public class WeatherService {
             return "clear";
         }
         
-        // Delhi - varied weather
         if (cityLower.contains("delhi")) {
             int rand = Math.abs(city.hashCode()) % 10;
             if (rand < 2) return "fog";
@@ -129,7 +127,6 @@ public class WeatherService {
             return "clear";
         }
         
-        // London - often cloudy/rainy
         if (cityLower.contains("london")) {
             int rand = Math.abs(city.hashCode()) % 10;
             if (rand < 3) return "rain";
@@ -138,7 +135,6 @@ public class WeatherService {
             return "clear";
         }
         
-        // New York - varied weather
         if (cityLower.contains("new york")) {
             int rand = Math.abs(city.hashCode()) % 10;
             if (rand < 2) return "snow";
@@ -147,7 +143,6 @@ public class WeatherService {
             return "clear";
         }
         
-        // Default pattern for other cities
         int hash = Math.abs(city.hashCode());
         String[] conditions = {"clear", "rain", "cloudy", "fog", "heavy_rain", "thunderstorm"};
         return conditions[hash % conditions.length];
